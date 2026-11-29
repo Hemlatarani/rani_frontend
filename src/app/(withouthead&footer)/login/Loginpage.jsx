@@ -193,7 +193,7 @@ export default function Loginpage() {
   let saveLogin = (e) => {
     e.preventDefault();
 
-    axios.post(`${apiBaseUrl}user/login`, userData)
+    axios.post(`${apiBaseUrl}web/user/login`, userData)
       .then((res) => res.data)
       .then((finalRes) => {
         console.log(finalRes);

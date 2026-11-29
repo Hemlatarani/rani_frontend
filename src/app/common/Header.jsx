@@ -22,7 +22,7 @@ export default function Header() {
   let counter = useSelector((myStore) => myStore.myCounter.count)
   let loginuser = useSelector((myStore) => myStore.user.user)
 
-  let [showoutput, setshowoutput] = useState("")
+  let [showoutput, setshowoutput] = useState({})
   let apiBaseurl = process.env.NEXT_PUBLIC_API_BASE_URL
   let [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -38,10 +38,10 @@ export default function Header() {
   }
 
   let showheader = (e) => {
-    axios.get(`${apiBaseurl}web/company-profile/details`)
+    axios.get(`${apiBaseurl}`)
       .then((res) => res.data)
       .then((finalres) => {
-        // console.log(finalres);
+        console.log(finalres);
         setshowoutput(finalres.data)
       })
       .catch((err) => {
@@ -68,7 +68,9 @@ export default function Header() {
 
         {/* Top Bar */}
         <div className='hidden md:flex justify-between py-2 border border-gray-200 mt-3'>
-          <div className='mx-5'>Contact us 24/7 :{showoutput.Mobilenumber} {showoutput.Email}
+          <div className="mx-5">
+                    Contact us 24/7 : {showoutput?.Mobilenumber} {showoutput?.Email}
+
             {counter}
             <button onClick={() => dispatch(counterIncrement())} className="border bg-purple-400 p-2 mx-2">Add counter</button>
           </div>
