@@ -193,7 +193,7 @@ export default function Loginpage() {
   let saveLogin = (e) => {
     e.preventDefault();
 
-    axios.post(`${apiBaseUrl}web/user/login`, userData)
+    axios.post(`${apiBaseUrl}user/login`, userData)
       .then((res) => res.data)
       .then((finalRes) => {
         console.log(finalRes);
@@ -225,7 +225,7 @@ export default function Loginpage() {
           userEmail: user.email,
         };
 
-        let res = await axios.post(`${apiBaseUrl}user/google-login`, googleUserData);
+        let res = await axios.post(`${apiBaseUrl}web/user/google-login`, googleUserData);
         let finalRes = res.data;
 
         if (finalRes.status) {

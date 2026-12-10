@@ -10,7 +10,7 @@ import { FaRegHeart } from "react-icons/fa6";
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
-export default function HomeSeles({ productSels }) {
+export default function HomeSeles({ bestSellingProductData }) {
   const sliderRef = useRef(null);
 
   var settings = {
@@ -92,7 +92,7 @@ let apiBaseurl = process.env.NEXT_PUBLIC_API_BASE_URL
               <div className='px-2' key={index}>
                 <Link href={`/Product-us/${Obj.slug}`}>
                 <div className='shadow-2xl h-full'>
-                  <img src={imagePath+ Obj.productImage} alt="" className='w-full h-48 object-cover' />
+                  <img src={Obj?.productImage} alt="" className='w-full h-48 object-cover' />
                   <h2 className='text-center p-2  m-1'>{Obj.productName}</h2>
                   <p className='font-bold text-center py-3 border-b border-gray-400'>{Obj.title}</p>
                   <div className='flex justify-center gap-5 py-3'>

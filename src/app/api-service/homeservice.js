@@ -74,7 +74,8 @@ import axios from "axios";
 // const apiBaseUrl = process.env.NEXT_PUBLIC_APIBASEURL;
 const apiBaseUrl =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "https://furniture-project-orcin.vercel.app/";
+    "https://monsta-v1-backend.onrender.com/";
+
 
 const api = axios.create({
   baseURL: apiBaseUrl,
@@ -83,13 +84,31 @@ const api = axios.create({
 
 // ================= CATEGORY =================
 
-const categoryapi = async () => {
+// const categoryapi = async () => {
+//   try {
+//     const res = await api.get("web/home/category");
+
+//     return res.data.categoryData.slice(0, 3);
+//   } catch (error) {
+//     console.error("Category API Error:", error);
+//     return [];
+//   }
+// };
+const categoryApi = async () => {
   try {
+    console.log("API BASE URL:", apiBaseUrl);
+
     const res = await api.get("web/home/category");
 
+    console.log("CATEGORY RESPONSE:", res.data);
+
     return res.data.categoryData.slice(0, 3);
+
   } catch (error) {
-    console.error("Category API Error:", error);
+    console.log("ERROR URL:", error.config?.url);
+    console.log("ERROR STATUS:", error.response?.status);
+    console.log("ERROR DATA:", error.response?.data);
+
     return [];
   }
 };
@@ -159,6 +178,11 @@ const homeFeaturedProduct = async (catId) => {
     return res.data;
   } catch (error) {
     console.error("Featured Product API Error:", error);
+        console.log("API URL:", error.config?.url);
+    console.log("Status:", error.response?.status);
+    console.log("Backend Error:", error.response?.data);
+    console.log("Error Message:", error.message);
+
 
     return {
       productid: [],
@@ -209,11 +233,14 @@ const topRatedApi = async () => {
   }
 };
 
+// let Homeselesapi=async()=>{
+
+// }
 
 export {
   bannerapi,
   homeFeaturedProduct,
-  categoryapi,
+  categoryApi,
   homeSellingapi,
   productApi,
   productViewApi,

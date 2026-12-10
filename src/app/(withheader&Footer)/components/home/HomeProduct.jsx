@@ -1,9 +1,6 @@
 "use client"
 import { homeFeaturedProduct } from '@/app/api-service/homeservice'
 import ProductCart from '@/app/common/ProductCart'
-
-
-
 import React, { useState } from 'react'
 
 export default function HomeProduct({categoryData, showProduct }) {
@@ -26,10 +23,11 @@ export default function HomeProduct({categoryData, showProduct }) {
 
     // console.log("Received data:", data);
 
-    if(data && data.productid) {
-      setGetProduct(data.productid);
-      setImagePath(data.staticPath);
-    } 
+    console.log("hemlatadataadd product")
+    // if(data && data.productid) {
+    //   setGetProduct(data.productid);
+    //   setImagePath(data.staticPath);
+    // } 
   }
   
   

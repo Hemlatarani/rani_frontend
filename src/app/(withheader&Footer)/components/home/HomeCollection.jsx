@@ -1,6 +1,6 @@
 import React from 'react'
 
-export default function HomeCollection() {
+export default function HomeCollection(homeCollectionData) {
   return (
     <section className='border-b border-gray-200 py-5'>
       <div className='max-w-[1270px] mx-auto'>
