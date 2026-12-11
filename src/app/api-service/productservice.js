@@ -19,11 +19,13 @@
 // export {singleProduct}
 import axios from "axios";
 
-let apibaseurl = process.env.NEXT_PUBLIC_API_BASE_URL;
+let apibaseurl = process.env.NEXT_PUBLIC_API_BASE_URL ||    
+ "https://monsta-v1-backend.onrender.com/";
+
 
 let singleProduct = async (slug) => {
     try {
-        let url = `${apibaseurl}product/product-details/${slug}`;
+        let url = `${apibaseurl}web/product/product-details/${slug}`;
 
         console.log("API URL:", url);
         console.log("Received Slug:", slug);

@@ -1,11 +1,11 @@
 import Breadcrumb from '../../../common/Breadcrumb'
 import ProductCart from '../../../common/ProductCart'
-import { categoryapi, productApi } from '../../../api-service/homeservice'
+import { categoryApi, productApi } from '../../../api-service/homeservice'
 
 export default async function LivingCategoryPage({ params }) {
     let { slug } = await params
 
-    let categoryData = await categoryapi()
+    let categoryData = await categoryApi()
     let category = categoryData.find((cat) => cat.categoryName.toLowerCase().replace(/\s+/g, '-') === slug)
 
     let products = []
