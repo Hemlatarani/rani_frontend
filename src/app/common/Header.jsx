@@ -69,7 +69,7 @@ export default function Header() {
         {/* Top Bar */}
         <div className='hidden md:flex justify-between py-2 border border-gray-200 mt-3'>
           <div className="mx-5">
-                    Contact us 24/7 : {showoutput?.Mobilenumber} {showoutput?.Email}
+            Contact us 24/7 : {showoutput?.Mobilenumber} {showoutput?.Email}
 
             {counter}
             <button onClick={() => dispatch(counterIncrement())} className="border bg-purple-400 p-2 mx-2">Add counter</button>
@@ -108,13 +108,22 @@ export default function Header() {
                 <Link href={"/wishlist"}>
                   <button className="mx-2 text-2xl rounded-lg py-1 px-2 bg-white relative">
                     <FaHeart className="border border-gray-200 text-4xl py-1 rounded-lg" />
-                    {wishlist.length > 0 && <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">{wishlist.length}</span>}
+                    {/* {wishlist.length > 0 && 
+                    <span className="absolute -top-1 -right-1 bg-red-500 text-white
+                     text-xs w-4 h-4 rounded-full flex items-center justify-center">
+                      {wishlist.length}</span>} */}
+                    {mounted && wishlist.length > 0 && (
+                      <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">
+                        {wishlist.length}
+                      </span>
+                    )}
                   </button>
                 </Link>
                 <Link href="/Cart">
                   <div className="flex mx-2 justify-center rounded-lg py-2 border border-gray-200">
                     <MdShoppingCart className="text-2xl mx-2 cursor-pointer" />
-                    {cart.length}
+                    {/* {cart.length} */}
+                    {mounted ? cart.length : 0}
                   </div>
                 </Link>
                 <div className="flex mx-2 justify-center rounded-lg py-2 border border-gray-200">
@@ -128,7 +137,8 @@ export default function Header() {
               <Link href="/Cart">
                 <div className="flex items-center border border-gray-200 rounded-lg px-2 py-1">
                   <MdShoppingCart className="text-xl" />
-                  <span className="text-sm ml-1">{cart.length}</span>
+                  {/* <span className="text-sm ml-1">{cart.length}</span> */}
+                  <span className="text-sm ml-1">{mounted ? cart.length : 0}</span>
                 </div>
               </Link>
               <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-2xl p-1">

@@ -22,17 +22,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        >
+
         <MainLayout>
           <Script src="https://checkout.razorpay.com/v1/checkout.js" />
           <Header />
           {children}
           <Footer />
         </MainLayout>
-      </body>
-    </html>
+
+  
   );
 }

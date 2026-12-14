@@ -1,28 +1,36 @@
 'use client'
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
+import { SiVorondesign } from "react-icons/si";
+
 
 
 
 export default function AboutChoose() {
-    let apiBaseurl = process.env.NEXT_PUBLIC_API_BASE_URL ||"https://monsta-v1-backend.onrender.com/";
+    let apiBaseurl = process.env.NEXT_PUBLIC_API_BASE_URL ||
+        "https://monsta-v1-backend.onrender.com/";
 
     let [chooseData, setChooseData] = useState([])
 
     let getchooseData = () => {
         axios.get(`${apiBaseurl}web/view/chooseview`)
             .then((res) => res.data)
-            .then((finalres) => setChooseData(finalres.chooseCollection))
-            
-        }
-        ((error)=>{
+            .then((finalres) => {
 
-            console.log("WHY CHOOSE US DATA:", finalres.chooseCollection);
-        })
+                setChooseData(finalres.chooseCollection)
 
-        useEffect(() => {
-    getchooseData()
-}, [])
+
+                    ((error) => {
+
+                        console.log("WHY CHOOSE US DATA hemlata:", finalres.chooseCollection);
+                    })
+
+
+            })
+    }
+    useEffect(() => {
+        getchooseData()
+    }, [])
 
 
     return (
@@ -35,7 +43,10 @@ export default function AboutChoose() {
 
 
                         <div className=''>
-                            <img className='text-center mx-auto' src="https://wscubetech.co/Assignments/furniture/storage/app/public/uploads/images/why_choose_us/c65c4789-c1eb-4cfc-9961-3ab025317e08-1670161041.jpg" alt="" />
+                            {/* <img className='text-center mx-auto' src="" alt="" /> */}
+                            <SiVorondesign  className='text-center w-full max-w-[60px] h-[60px] 
+                            mx-auto m-4 text-[#DEDCC4]'/>
+
                             <h1 className='font-bold'>Creative Design</h1>
                             <p className='italic py-5'>Erat metus sodales eget dolor consectetuer, porta ut purus at et alias, nulla ornare velit amet enim</p>
                         </div>
@@ -58,11 +69,23 @@ export default function AboutChoose() {
 
                     {
                         chooseData.map((obj, index) => {
-                            <div className='mx-4'>
-                                <img className='text-center mx-auto'src={obj.chooseImageNew} alt="" />
-                                <h1 className='font-bold py-5'>{obj.chooseNameNew}</h1>
-                                <p className='  mx-3 text-center'>{obj.chooseMessageNew}</p>
-                            </div>
+                            return (
+                                <div className='mx-4'>
+                                    <div className="w-full max-w-[500px] h-[250px] mx-auto overflow-hidden
+                                     hover:scale-110 transition duration-300 ease-in-out object-cover rounded-lg">
+                                        <img
+                                            className="w-full h-full object-contain"
+                                            src={obj.chooseImageNew}
+                                            alt={obj.chooseNameNew}
+                                        />
+                                    </div>
+
+                                    {/* <img className='text-center mx-auto' src={obj.chooseImageNew} alt="" /> */}
+                                    <h1 className='font-bold py-5 '>{obj.chooseNameNew}</h1>
+                                    <p className='  mx-3 text-center'>{obj.chooseMessageNew}</p>
+                                </div>
+                            )
+
                         })
                     }
                     {/* <div className='mx-4'>
