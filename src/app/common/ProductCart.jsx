@@ -129,7 +129,7 @@ export default function ProductCart({ data,imagePath }) {
 
             <Link href={`/Product-us/${data.slug}`}>
                 <div className='overflow-hidden bg-[#f9f5f2] h-[250px] flex items-center justify-center'>
-                    <img ref={imgRef} src={imagePath + data.productImage} alt="" className='w-full h-[250px] object-contain' />
+                    <img ref={imgRef} src={data.productImage} alt={data.productName} className='w-full h-[250px] object-contain' />
                 </div>
                 <div className='px-4 pt-3 pb-1 relative z-10'>
                     <h4 className='py-1 text-center text-sm font-medium text-gray-800 truncate'>{data.productName}</h4>

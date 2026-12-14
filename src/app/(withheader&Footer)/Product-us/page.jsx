@@ -45,9 +45,10 @@ export default function page() {
   return (
     <div>
       <Breadcrumb pageName="Products"/>
-      <div className="max-w-[1320px] mx-auto grid gird-cols-[20%_auto] gap-5 ">
+      <div className="max-w-[1320px] mx-auto grid grid-cols-[20%_auto] gap-5 ">
         <Productfilter/>
         <Productlist/>
+        
     </div>
     </div>
   );

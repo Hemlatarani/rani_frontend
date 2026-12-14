@@ -128,7 +128,7 @@ export default async function Home() {
     productData = await homeFeaturedProduct(categoryData[0]._id);
   }
 
-  console.log("Product Data:", productData);
+  // console.log("Product Data:", productData);
 
   return (
     <>

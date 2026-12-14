@@ -6,9 +6,9 @@ import 'react-slideshow-image/dist/styles.css'
 
 export default function ProductDetailView({ singleProduct, productApis }) {
 
-  let [multiImg, setMultiImg] = useState(singleProduct.thumbnail)
+  let [multiImg, setMultiImg] = useState(singleProduct.productImage)
 
-  let { images } = singleProduct
+  let { productGallery } = singleProduct
   return (
     <>
       <div className='max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-[45%_auto] my-5 gap-8 px-3'>

@@ -2,7 +2,7 @@
 import React, { useState } from 'react'
 
 export default function ProductView({ data, staticPath }) {
-  let [currentImg, setcurrentImg] = useState(staticPath + data.productImage)
+  let [currentImg, setcurrentImg] = useState(data.productImage)
 
   return (
     <section>
@@ -10,9 +10,13 @@ export default function ProductView({ data, staticPath }) {
         <div>
           <img width={"100%"} src={currentImg} alt="" />
           <div className='flex gap-2 mt-2'>
-            <img onClick={() => setcurrentImg(staticPath + data.productImage)} className='border-1 cursor-pointer' width={"25%"} src={staticPath + data.productImage} alt='' />
+          {console.log("PRODUCT IMAGE onlyproduct img show slug:", data?.productImage)};
+          
+            <img onClick={() => setcurrentImg(data.productImage)} className='border-1 cursor-pointer' width={"25%"}
+             src={data.productImage} alt='' />
             {data.backImage && (
-              <img onClick={() => setcurrentImg(staticPath + data.backImage)} className='border-1 cursor-pointer' width={"25%"} src={staticPath + data.backImage} alt='' />
+              <img onClick={() => setcurrentImg(data.backImage)} className='border-1 cursor-pointer' width={"25%"}
+               src={data.backImage} alt='' />
             )}
           </div>
         </div>
@@ -20,8 +24,8 @@ export default function ProductView({ data, staticPath }) {
           <h1 className='font-bold text-2xl'>Product Name: &nbsp;&nbsp;{data.productName}</h1>
           <h3 className='mt-5'>
             <span className='underline text-2xl' > Actul Price :&nbsp;&nbsp; <span className='line-through'>{data.actulPrice}</span></span>
-            <br/>
-            <br/>
+            <br />
+            <br />
             &nbsp;<span className='text-2xl underline'>Sale Price :&nbsp;&nbsp;{data.salePrice}</span>
           </h3>
           <p className='mt-8'>{data.productDesc}</p>

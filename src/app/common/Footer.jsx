@@ -179,7 +179,7 @@ export default function Footer() {
                                             <div key={item._id} className='flex border-b my-4'>
 
                                                 <img
-                                                    src={imagePath + item.productImage}
+                                                    src={item.productImage}
                                                     onClick={() => router.push(`/Product-us/${item.slug}`)}
                                                     className='h-[60px] w-[80px] cursor-pointer'
                                                     alt=""

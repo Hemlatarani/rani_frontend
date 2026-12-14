@@ -181,7 +181,7 @@ const homeFeaturedProduct = async (catId) => {
         console.log("API URL:", error.config?.url);
     console.log("Status:", error.response?.status);
     console.log("Backend Error:", error.response?.data);
-    console.log("Error Message:", error.message);
+    // console.log("Error Message:", error.message);
 
 
     return {
