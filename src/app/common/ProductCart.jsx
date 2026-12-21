@@ -53,7 +53,7 @@ export default function ProductCart({ data,imagePath }) {
     let dispatch = useDispatch();
     let wishlist = useSelector((store) => store.mywishlist.items);
 
-    let liked = wishlist.find((item) => item._id === data._id);
+    let liked = wishlist.find((item) => item && item._id === data?._id);
 
 
     let chkItemInCart = cart.find((obj) => obj.productNameId == data._id)//Data single Object

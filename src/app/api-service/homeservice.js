@@ -74,7 +74,7 @@ import axios from "axios";
 // const apiBaseUrl = process.env.NEXT_PUBLIC_APIBASEURL;
 const apiBaseUrl =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
-    "https://monsta-v1-backend.onrender.com/";
+  "https://monsta-v1-backend.onrender.com/";
 
 
 const api = axios.create({
@@ -154,6 +154,22 @@ const homeSellingapi = async () => {
     };
   }
 };
+// Living ke sabhi categories ke liye
+const livingCategoryApi = async () => {
+  try {
+    const res = await api.get("web/home/category");
+    // console.log("CATEGORY NAMES:", categoryData.map((cat) => cat.categoryName));
+        console.log("LIVING CATEGORY RESPONSE:", res.data);
+
+    // console.log("FIRST CATEGORY:", categoryData[0]);
+
+    return res.data.categoryData;
+
+  } catch (error) {
+    console.error("Living Category API Error:", error);
+    return [];
+  }
+};
 
 // ================= BANNER =================
 
@@ -178,7 +194,7 @@ const homeFeaturedProduct = async (catId) => {
     return res.data;
   } catch (error) {
     console.error("Featured Product API Error:", error);
-        console.log("API URL:", error.config?.url);
+    console.log("API URL:", error.config?.url);
     console.log("Status:", error.response?.status);
     console.log("Backend Error:", error.response?.data);
     // console.log("Error Message:", error.message);
@@ -246,4 +262,5 @@ export {
   productViewApi,
   orderapi,
   topRatedApi,
+  livingCategoryApi,
 };

@@ -175,46 +175,47 @@ export default function Header() {
           <div className="hidden md:block my-4">
             <ul className="flex justify-center gap-20 font-bold">
               <Link href="/" className="hover:text-red-500 transition"><li>HOME</li></Link>
+             <li className="relative group cursor-pointer">
+  <div className="flex items-center gap-1">
+    <Link href="/living/side-end-tables" className="hover:text-red-500 transition">LIVING</Link>
+    <IoIosArrowDown className="mt-1" />
+  </div>
+  <div className="absolute left-0 top-full mt-3 bg-white shadow-lg border border-gray-200 rounded-lg w-[650px] opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-500 ease-in z-50 p-6">
+    <div className="grid grid-cols-3 gap-8">
+      <div>
+        <h2 className="font-bold text-gray-800 mb-3 uppercase">Tables</h2>
+        <ul className="space-y-2 text-gray-600">
+          <li className="hover:text-red-500"><Link href="/living/side-end-tables">Side And End Tables</Link></li>
+          {/* <li className="hover:text-red-500"><Link href="/studyTable-us">Study Tables</Link></li> */}
+          <li className="hover:text-red-500"><Link href="/living/nest-of-tables">Nest Of Tables</Link></li>
+          <li className="hover:text-red-500"><Link href="/living/coffee-table-sets">Coffee Table Sets</Link></li>
+          <li className="hover:text-red-500"><Link href="/living/coffee-tables">Coffee Tables</Link></li>
+        </ul>
+      </div>
+      <div>
+        <h2 className="font-bold hover:text-red-500 text-gray-800 mb-3 uppercase">Living Storage</h2>
+        <ul className="space-y-2 text-gray-600">
+          <li className="hover:text-red-500"><Link href="/living/prayer-units">Prayer Units</Link></li>
+          <li className="hover:text-red-500"><Link href="/living/display-unit">Display Unit</Link></li>
+          <li className="hover:text-red-500"><Link href="/living/shoe-racks">Shoe Racks</Link></li>
+          <li className="hover:text-red-500"><Link href="/living/chest-of-drawers">Chest Of Drawers</Link></li>
+          <li className="hover:text-red-500"><Link href="/living/cabinet-and-sideboards">Cabinets &amp; Sideboard</Link></li>
+          <li className="hover:text-red-500"><Link href="/living/bookshelves">Bookshelves</Link></li>
+          <li className="hover:text-red-500"><Link href="/living/tv-units">TV Units</Link></li>
+        </ul>
+      </div>
+      <div>
+        <h2 className="font-bold text-gray-800 mb-3 uppercase">Mirror</h2>
+        <ul className="space-y-2 text-gray-600">
+          <li className="hover:text-red-500"><Link href="/living/wooden-mirror">Wooden Mirrors</Link></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</li>
               <li className="relative group cursor-pointer">
                 <div className="flex items-center gap-1">
-                  <Link href="/" className="hover:text-red-500 transition">LIVING</Link>
-                  <IoIosArrowDown className="mt-1" />
-                </div>
-                <div className="absolute left-0 top-full mt-3 bg-white shadow-lg border border-gray-200 rounded-lg w-[650px] opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-500 ease-in z-50 p-6">
-                  <div className="grid grid-cols-3 gap-8">
-                    <div>
-                      <h2 className="font-bold text-gray-800 mb-3 uppercase">Tables</h2>
-                      <ul className="space-y-2 text-gray-600">
-                        <li className="hover:text-red-500"><Link href="/living/side-end-tables">Side And End Tables</Link></li>
-                        <li className="hover:text-red-500"><Link href="/living/nest-tables">Nest Of Tables</Link></li>
-                        <li className="hover:text-red-500"><Link href="/living/coffee-table-sets">Coffee Table Sets</Link></li>
-                        <li className="hover:text-red-500"><Link href="/living/coffee-tables">Coffee Tables</Link></li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h2 className="font-bold text-gray-800 mb-3 uppercase">Living Storage</h2>
-                      <ul className="space-y-2 text-gray-600">
-                        <li className="hover:text-red-500"><Link href="/living/prayer-units">Prayer Units</Link></li>
-                        <li className="hover:text-red-500"><Link href="/living/display-unit">Display Unit</Link></li>
-                        <li className="hover:text-red-500"><Link href="/living/shoe-racks">Shoe Racks</Link></li>
-                        <li className="hover:text-red-500"><Link href="/living/chest-drawers">Chest Of Drawers</Link></li>
-                        <li className="hover:text-red-500"><Link href="/living/cabinets-sideboard">Cabinets & Sideboard</Link></li>
-                        <li className="hover:text-red-500"><Link href="/living/bookshelves">Bookshelves</Link></li>
-                        <li className="hover:text-red-500"><Link href="/living/tv-units">TV Units</Link></li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h2 className="font-bold text-gray-800 mb-3 uppercase">Mirror</h2>
-                      <ul className="space-y-2 text-gray-600">
-                        <li className=""><Link href="/living/wooden-mirrors">Wooden Mirrors</Link></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </li>
-              <li className="relative group cursor-pointer">
-                <div className="flex items-center gap-1">
-                  <Link href="/" className="hover:text-red-500 transition">SOFA</Link>
+                  <Link href="" className="hover:text-red-500 transition">SOFA</Link>
                   <IoIosArrowDown className="mt-1" />
                 </div>
                 <div className="absolute left-0 top-full mt-3 bg-red-100 shadow-lg border border-gray-200 rounded-lg w-[650px] opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-500 ease-in z-50 p-6">
@@ -222,24 +223,24 @@ export default function Header() {
                     <div>
                       <h2 className="font-bold text-gray-800 mb-3 uppercase">SOFA CUM BED</h2>
                       <ul className="space-y-2 text-gray-600">
-                        <li className="hover:text-[#C09578]"><Link href="/living/side-end-tables">wooden sofa cum bed</Link></li>
+                        <li className="hover:text-[#C09578]"><Link href="/living/wooden-sofa-cum-bed">wooden sofa cum bed</Link></li>
                       </ul>
                     </div>
                     <div>
                       <h2 className="font-bold text-gray-800 mb-3 uppercase">SOFA SETES</h2>
                       <ul className="space-y-2 text-gray-600">
-                        <li className="hover:text-[#C09578]"><Link href="/living/side-end-tables">LShape Sofa</Link></li>
-                        <li className="hover:text-[#C09578]"><Link href="/living/nest-tables">1 Seater Sofa</Link></li>
-                        <li className="hover:text-[#C09578]"><Link href="/living/coffee-table-sets">2 Seater Sofa</Link></li>
-                        <li className="hover:text-[#C09578]"><Link href="/living/coffee-tables">3 Seater Sofa</Link></li>
-                        <li className="hover:text-[#C09578]"><Link href="/living/coffee-tables">wooden Sofa Sets</Link></li>
-                        <li className="hover:text-[#C09578]"><Link href="/living/coffee-tables">Normal</Link></li>
+                        <li className="hover:text-[#C09578]"><Link href="/living/lshap-sofa">LShape Sofa</Link></li>
+                        <li className="hover:text-[#C09578]"><Link href="/living/1seater-sofa">1 Seater Sofa</Link></li>
+                        <li className="hover:text-[#C09578]"><Link href="/living/2seater-sofa">2 Seater Sofa</Link></li>
+                        <li className="hover:text-[#C09578]"><Link href="/living/3seater-sofa">3 Seater Sofa</Link></li>
+                        <li className="hover:text-[#C09578]"><Link href="/living/wooden-sofa-sets">wooden Sofa Sets</Link></li>
+                        <li className="hover:text-[#C09578]"><Link href="/living/normal-sofa">Normal</Link></li>
                       </ul>
                     </div>
                     <div>
                       <h2 className="font-bold text-gray-800 mb-3 uppercase">SWING JHULA</h2>
                       <ul className="space-y-2 text-gray-600">
-                        <li className=""><Link href="/living/wooden-mirrors">Wooden Jhula</Link></li>
+                        <li className=""><Link href="/living/wooden-jhula">Wooden Jhula</Link></li>
                       </ul>
                     </div>
                   </div>
@@ -253,10 +254,10 @@ export default function Header() {
                 <div className="absolute left-0 top-full mt-3 bg-red-100 shadow-lg border border-gray-200 rounded-lg w-[200px] opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-500 ease-in z-50 p-6">
                   <div className="text-center">
                     <ul className="space-y-2 text-gray-600">
-                      <li className="hover:text-[#C09578]"><Link href="/living/side-end-tables">About</Link></li>
-                      <li className="hover:text-[#C09578]"><Link href="/living/side-end-tables">Cart</Link></li>
-                      <li className="hover:text-[#C09578]"><Link href="/living/side-end-tables">Checkout</Link></li>
-                      <li className="hover:text-[#C09578]"><Link href="/living/side-end-tables">Frequently Questions</Link></li>
+                      <li className="hover:text-[#C09578]"><Link href="/about-us">About</Link></li>
+                      <li className="hover:text-[#C09578]"><Link href="/Cart">Cart</Link></li>
+                      <li className="hover:text-[#C09578]"><Link href="/chekout">Checkout</Link></li>
+                      <li className="hover:text-[#C09578]"><Link href="/Faq-us">Frequently Questions</Link></li>
                     </ul>
                   </div>
                 </div>

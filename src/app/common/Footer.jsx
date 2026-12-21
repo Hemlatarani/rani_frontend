@@ -173,7 +173,7 @@ export default function Footer() {
                             {
                                 tRated.map((item, index) => {
                                     return (
-                                        <div>
+                                        <div key={index}>
                                             <h2 className="text-lg font-semibold mb-3">Top Rated Products</h2>
 
                                             <div key={item._id} className='flex border-b my-4'>
