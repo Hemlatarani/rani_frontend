@@ -5,11 +5,11 @@ import { useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 
 export default function ChangePassword() {
-    
+
     let apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL
     // let token = useSelector((store) => store.myCart.token)
 
-    let token = useSelector((store)=> store.user.token)
+    let token = useSelector((store) => store.user.token)
 
     console.log("TOKEN =>", token);
 
@@ -20,8 +20,9 @@ export default function ChangePassword() {
             new_password: e.target.new_password.value,
             cnf_password: e.target.cnf_password.value,
         }
-
-        axios.post(`${apiBaseUrl}user/change-password`, obj,
+        console.log("API BASE URL:", apiBaseUrl);
+        console.log("FINAL API URL:", `${apiBaseUrl}web/user/change-password`);
+        axios.post(`${apiBaseUrl}web/user/change-password`, obj,
             {
                 headers: {
                     Authorization: `Bearer ${token}`

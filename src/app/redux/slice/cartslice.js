@@ -5,7 +5,7 @@ let apiBaseurl = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 // Async thunk - backend se cart data fetch karta hai
 export let fetchCartData = createAsyncThunk("cart/fetchCartData", async (token) => {
-    let res = await axios.post(`${apiBaseurl}cart/cart-view`, {}, {
+    let res = await axios.post(`${apiBaseurl}web/cart/cart-view`, {}, {
         headers: { Authorization: `Bearer ${token}` }
     });
     return res.data.data;
