@@ -275,7 +275,7 @@ export default function Checkout() {
               order_id: finaldata.orderRes.id,
               
               handler: async (response) => {
-                console.log("saveorder",apiBaseurl)
+                // console.log("saveorder",apiBaseurl)
                 
                 // ✅ CHANGE: id add kiya (bahut important)
                 axios.post(`${apiBaseurl}order/verify-order`, {
@@ -299,7 +299,7 @@ export default function Checkout() {
 
                 })
                 .catch((err) => {
-                  console.log("Verify error:", err);
+                  // console.log("Verify error:", err);
                   toast.error("Something went wrong ❌");
                 });
               },
@@ -322,7 +322,7 @@ export default function Checkout() {
 
       })
       .catch((err) => {
-        console.log("Order error:", err.response?.data || err.message);
+        // console.log("Order error:", err.response?.data || err.message);
         toast.error("Order failed ❌");
       });
   };

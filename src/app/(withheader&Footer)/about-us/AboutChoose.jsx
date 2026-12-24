@@ -21,8 +21,8 @@ export default function AboutChoose() {
 
 
                     ((error) => {
-
-                        console.log("WHY CHOOSE US DATA hemlata:", finalres.chooseCollection);
+                        return (error)
+                        // console.log("WHY CHOOSE US DATA hemlata:", finalres.chooseCollection);
                     })
 
 
@@ -44,7 +44,7 @@ export default function AboutChoose() {
 
                         <div className=''>
                             {/* <img className='text-center mx-auto' src="" alt="" /> */}
-                            <SiVorondesign  className='text-center w-full max-w-[60px] h-[60px] 
+                            <SiVorondesign className='text-center w-full max-w-[60px] h-[60px] 
                             mx-auto m-4 text-[#DEDCC4]'/>
 
                             <h1 className='font-bold'>Creative Design</h1>

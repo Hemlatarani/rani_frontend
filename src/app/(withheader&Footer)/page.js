@@ -119,7 +119,7 @@ export default async function Home() {
   // Category
   let categoryData = await categoryApi();
 
-  console.log("Category Data:", categoryData);
+  // console.log("Category Data:", categoryData);
 
   // Featured Products
   let productData = [];
