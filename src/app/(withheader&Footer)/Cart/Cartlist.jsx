@@ -143,7 +143,7 @@ function CartLIstView() {
     // ✅ delete cart item
     let deleteFromCart = (cartid) => {
         if (confirm("Are you sure?")) {
-            axios.post(`${apiBaseurl}cart/remove-cart`,
+            axios.post(`${apiBaseurl}web/cart/remove-cart`,
                 { cartId: cartid },
                 {
                     headers: {

@@ -24,7 +24,7 @@ export default function Wishlist() {
             qty: 1,
             price: item.salePrice
         }
-        axios.post(`${apiBaseurl}cart/add-to-cart`, cartObj, {
+        axios.post(`${apiBaseurl}web/cart/add-to-cart`, cartObj, {
             headers: { Authorization: `Bearer ${token}` }
         })
             .then((apiRes) => apiRes.data)

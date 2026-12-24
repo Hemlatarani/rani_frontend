@@ -17,7 +17,7 @@ export default function MyCart() {
 
     let deleteFromCart = (cartid) => {
         if (confirm('Remove this item?')) {
-            axios.post(`${apiBaseurl}cart/remove-cart`, { cartId: cartid }, {
+            axios.post(`${apiBaseurl}web/cart/remove-cart`, { cartId: cartid }, {
                 headers: { Authorization: `Bearer ${token}` }
             }).then(() => dispatch(fetchCartData(token)))
         }

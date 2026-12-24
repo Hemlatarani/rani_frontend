@@ -72,7 +72,7 @@ export default function ProductCart({ data,imagePath }) {
             qty: 1,
             price: data.salePrice
         }
-        axios.post(`${apiBaseurl}cart/add-to-cart`, cartObj, {
+        axios.post(`${apiBaseurl}web/cart/add-to-cart`, cartObj, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
