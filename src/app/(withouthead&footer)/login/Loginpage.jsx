@@ -204,6 +204,9 @@ export default function Loginpage() {
             id: finalRes.user._id,
             userName: finalRes.user.userName
           };
+          if (finalRes.token) {
+            localStorage.setItem("token", finalRes.token);
+          }
           dispatch(getuserData({ user: userObj, token: finalRes.token }));
           router.push('/my-dashboard');
         }

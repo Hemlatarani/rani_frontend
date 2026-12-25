@@ -15,6 +15,7 @@ export let userSlice=createSlice(
             state.user=payload.user
             state.token=payload.token
             Cookies.set("USER",JSON.stringify(state.user),{expires:7})
+            // {expires:7}
             Cookies.set("TOKEN",state.token,{expires:7})
             console.log(payload)
             // console.log(Cookies.get("TOKEN"))
